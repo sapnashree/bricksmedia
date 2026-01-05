@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Navigation } from "swiper/modules";
+import { Autoplay } from "swiper/modules";
+// import { Autoplay, EffectFade } from "swiper/modules";
 
 import "swiper/css";
+import "swiper/css/effect-fade";
 
 const words = ["Meta Ads", "Leads", "Visibility", "SEO"];
 
@@ -13,6 +15,7 @@ const HeroSection = () => {
   const [wordIndex, setWordIndex] = useState(0);
   const [charIndex, setCharIndex] = useState(0);
   const [isStaticDone, setIsStaticDone] = useState(false);
+
   useEffect(() => {
     if (typedStatic.length < staticText.length) {
       const timeout = setTimeout(() => {
@@ -24,10 +27,8 @@ const HeroSection = () => {
     }
   }, [typedStatic]);
 
-  // 🔹 Loop typing animation for words
   useEffect(() => {
     if (!isStaticDone) return;
-
     const currentWord = words[wordIndex];
 
     if (charIndex < currentWord.length) {
@@ -48,45 +49,16 @@ const HeroSection = () => {
 
   return (
     <section className="hero-section">
-      <Swiper
-        modules={[Autoplay, Navigation]}
-        autoplay={{ delay: 4000, disableOnInteraction: false }}
-        navigation
-        loop
-        className="hero-swiper"
-      >
-        <SwiperSlide>
-          <div
-            className="hero-slide image-slide"
-            style={{
-              backgroundImage:
-                "url(https://bricksdigitalmedia.com/wp-content/uploads/2025/04/ui-ux-representations-with-laptop_23-2150201871.png)",
-            }}
-          />
-        </SwiperSlide>
+      <Swiper modules={[Autoplay]} autoplay={{ delay: 5000, disableOnInteraction: false }} speed={1000} loop effect="fade" fadeEffect={{ crossFade: true }} allowTouchMove={false} simulateTouch={false} className="hero-swiper" >
+           <SwiperSlide>
+             <div  className="hero-slide zoom-only"  style={{ backgroundImage: "url(/images/banner-1.png)" }}  />
+           </SwiperSlide>
 
-        <SwiperSlide>
-          <div className="hero-slide video-slide">
-            <video
-              src="https://bricksdigitalmedia.com/wp-content/uploads/2024/11/1109268_1080p_Animation_1920x1080.mp4"
-              autoPlay
-              muted
-              loop
-              playsInline
-            />
-          </div>
-        </SwiperSlide>
-
-        <SwiperSlide>
-          <div
-            className="hero-slide image-slide"
-            style={{
-              backgroundImage:
-                "url(https://bricksdigitalmedia.com/wp-content/uploads/2025/04/omni.png)",
-            }}
-          />
-        </SwiperSlide>
+            <SwiperSlide>
+               <div className="hero-slide zoom-only" style={{ backgroundImage: "url(/images/banner-2.png)" }}  />
+            </SwiperSlide>
       </Swiper>
+
       <div className="hero-overlay">
         <h1>
           {typedStatic}
@@ -94,6 +66,10 @@ const HeroSection = () => {
           <span className="typing-word">{typedWord}</span>
           <span className="cursor">|</span>
         </h1>
+
+        <p className="details-bricks">
+          We help brands stand out online by driving organic traffic and meaningful engagement.<br />Our web development, SEO, and digital marketing solutions are designed to boost visibility and leads.
+        </p>
 
         <button className="hero-cta">Get A Quote</button>
       </div>
